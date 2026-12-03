@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Daily Quest</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div><p class="eyebrow">YOUR DAILY PRODUCTIVITY GAME</p><h1>⚔️ Daily Quest</h1></div>
+      <button id="installBtn" class="install hidden">Install app</button>
+    </header>
+    <section class="xp-card">
+      <div class="xp-label">YOUR XP BALANCE</div>
+      <div class="xp-number"><strong id="xp">0</strong><span>/ 2,000 XP</span></div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <div class="progress-caption"><span id="progressText">0% complete</span><span id="remaining">2,000 XP to reward</span></div>
+    </section>
+    <section class="stats">
+      <div class="stat"><strong id="completedCount">0</strong><span>Tasks completed today</span></div>
+      <div class="stat"><strong>+100</strong><span>XP per task</span></div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>📋 Today's Tasks</h2><span id="dateLabel"></span></div>
+      <form id="taskForm" class="add-row">
+        <input id="taskInput" maxlength="90" placeholder="Add a new task..." autocomplete="off" required>
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <ul id="taskList" class="tasks"></ul>
+      <p id="emptyState" class="empty">No tasks yet. Add your first quest!</p>
+    </section>
+    <section class="panel rewards">
+      <h2>🎁 Your Rewards</h2>
+      <p class="muted">When you reach 2,000 XP, choose one reward.</p>
+      <div id="lockedRewards" class="locked">
+        <div>⚔️ <b>Battle Royale</b><small>Unlock at 2,000 XP</small></div>
+        <div>🍭 <b>Get a Treat</b><small>Unlock at 2,000 XP</small></div>
+        <div>💰 <b>Save XP</b><small>Keep it for another day</small></div>
+      </div>
+      <div id="rewardChoices" class="reward-choices hidden">
+        <p class="unlocked">🏆 REWARD UNLOCKED! Choose your reward.</p>
+        <button data-reward="Battle Royale">⚔️ Battle Royale</button>
+        <button data-reward="Treat">🍭 Get a Treat</button>
+        <button data-reward="Save XP" class="secondary">💰 Save for another day</button>
+      </div>
+    </section>
+    <section class="panel history">
+      <h2>🏅 Reward History</h2>
+      <ul id="historyList"></ul>
+      <p id="noHistory" class="empty">Your rewards will show up here.</p>
+    </section>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <footer>Progress saves automatically on this device.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
